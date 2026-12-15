@@ -1,6 +1,8 @@
 # QR Lens 隐私政策
 
-适用于 QR Lens 1.0.0 的 Chrome 和 Microsoft Edge 扩展。更新日期为 2026 年 12 月 15 日。
+[English](#qr-lens-privacy-policy)
+
+适用于 QR Lens 1.0.0 和 1.1.0 的 Chrome 和 Microsoft Edge 扩展。更新日期为 2026 年 12 月 15 日。
 
 QR Lens 由 YH-continuing 维护，用于识别用户主动选择的二维码。无需注册账号。开发者不接收或保存用户的图片、截图、浏览记录或识别结果，不出售这些数据，也不将其用于广告、分析或模型训练。
 
@@ -23,3 +25,27 @@ QR Lens 由 YH-continuing 维护，用于识别用户主动选择的二维码。
 你可以在浏览器的扩展管理页限制站点访问、禁用或卸载扩展。限制访问可能影响右键识别和区域截屏。政策变更会在本页更新。
 
 如有问题，请通过 [QR Lens 项目反馈页](https://github.com/YH-continuing/qr-lens/issues) 联系维护者。该页面公开，请勿提交私人图片、二维码或敏感信息。
+
+## QR Lens Privacy Policy
+
+Updated December 15, 2026. Applies to QR Lens 1.0.0 and 1.1.0 for Chrome and Microsoft Edge.
+
+QR Lens is maintained by YH-continuing. It processes images you choose to scan. No account is required. The developer does not receive, store, sell or use your images, screenshots, browsing history or scan results for advertising, analytics or model training.
+
+### During a scan
+
+- When you right-click an image, the extension uses its URL and page position. It may request the original image from its host. The browser may include cookies for that host. The host receives ordinary request information such as your IP address and the requested path. If the image cannot be loaded, the extension may crop a screenshot of the visible tab.
+- For an area scan, the browser captures the visible part of the tab, which can include content outside your selection. The extension crops it in memory and decodes only the selection.
+- When you choose, drop or paste an image, the extension reads the image you provide. It does not continuously monitor the clipboard. Decoding runs on the device with the bundled library. Images and screenshots are not uploaded to a decoding service.
+
+### After a scan
+
+HTTP and HTTPS links open automatically without a confirmation prompt. The destination receives the normal web request, including URL parameters, and applies its own privacy policy. Scan only codes you trust.
+
+Plain text may replace your clipboard contents. For page scans, results can appear in a notification on the current page, where page scripts may read them. Avoid scanning sensitive codes on untrusted sites. In version 1.1.0, scans initiated with a local file or pasted image display results in the popup without sending them to the page.
+
+QR Lens keeps no scan history and does not persist images or results in extension storage. Results may remain temporarily in the popup or on the page. Browser history, cache, system clipboard history and sync features may retain data separately. Manage those through your browser or operating system.
+
+### Your choices
+
+Limit site access, disable or remove the extension from your browser's extensions page. Restrictions may affect image and area scans. Policy updates will appear here. Contact the maintainer through [GitHub Issues](https://github.com/YH-continuing/qr-lens/issues). Issues are public, so please omit private images, QR codes and personal information.

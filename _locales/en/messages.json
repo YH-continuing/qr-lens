@@ -1,0 +1,125 @@
+{
+  "extensionName": {
+    "message": "QR Lens - QR Code Scanner"
+  },
+  "extensionDescription": {
+    "message": "Scan QR codes from web images, selected areas or pasted screenshots. Decode locally, open web links and copy text."
+  },
+  "actionTitle": {
+    "message": "QR Lens - Scan a QR code"
+  },
+  "command": {
+    "message": "Scan a QR code in a selected area"
+  },
+  "scan": {
+    "message": "Scan QR code"
+  },
+  "httpError": {
+    "message": "Image request failed. HTTP "
+  },
+  "decoder": {
+    "message": "QR decoder unavailable. Please reinstall QR Lens."
+  },
+  "decodeError": {
+    "message": "Could not decode the QR code. "
+  },
+  "imageError": {
+    "message": "Could not load image. "
+  },
+  "missingImage": {
+    "message": "No image provided"
+  },
+  "missingRegion": {
+    "message": "No area selected"
+  },
+  "noTab": {
+    "message": "No active tab"
+  },
+  "unknown": {
+    "message": "Unknown error"
+  },
+  "failedPrefix": {
+    "message": "Scan failed. "
+  },
+  "opened": {
+    "message": "Link opened in a new tab"
+  },
+  "copied": {
+    "message": "Text copied to clipboard"
+  },
+  "none": {
+    "message": "No QR code found"
+  },
+  "retry": {
+    "message": "Select the entire QR code and try again."
+  },
+  "failed": {
+    "message": "Scan failed"
+  },
+  "notice": {
+    "message": "Notice"
+  },
+  "hint": {
+    "message": "Drag to select a QR code · Esc to cancel"
+  },
+  "captureError": {
+    "message": "Could not capture this area"
+  },
+  "chooseImage": {
+    "message": "Choose a PNG, JPEG, WebP or GIF image."
+  },
+  "readError": {
+    "message": "Could not read image"
+  },
+  "requestError": {
+    "message": "Scan request failed"
+  },
+  "serviceError": {
+    "message": "Could not reach the scanner. "
+  },
+  "scanning": {
+    "message": "Scanning…"
+  },
+  "clearer": {
+    "message": "Try a clearer image or adjust the selected area."
+  },
+  "manual": {
+    "message": "Select the text to copy it manually"
+  },
+  "restricted": {
+    "message": "Cannot select here. Paste a screenshot instead."
+  },
+  "subtitle": {
+    "message": "QR code scanner"
+  },
+  "dropHint": {
+    "message": "Drop an image here or paste with Ctrl+V"
+  },
+  "drop": {
+    "message": "Drop an image or press Ctrl+V"
+  },
+  "browse": {
+    "message": "or click to browse"
+  },
+  "area": {
+    "message": "Scan an area"
+  },
+  "pick": {
+    "message": "Choose image"
+  },
+  "found": {
+    "message": "Scanned"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "open": {
+    "message": "Open link"
+  },
+  "foot": {
+    "message": "Local decoding · No scan history"
+  }
+}

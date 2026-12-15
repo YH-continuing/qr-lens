@@ -19,11 +19,13 @@ try {
   // eslint-disable-next-line no-undef
   importScripts('jsQR.js');
 } catch (e) {
-  console.warn('[QR Lens] jsQR.js 未加载，二维码解码暂不可用。请运行 tools/fetch-jsqr.ps1 下载后重新加载扩展。', e);
+  console.warn('[QR Lens] jsQR.js unavailable', e);
 }
 // eslint-disable-next-line no-undef
 const jsqrAvailable = typeof jsQR === 'function';
 
+
+  const t = key => chrome.i18n.getMessage(key);
 const MENU_IMAGE_ID = 'qr-lens-scan-image';
 
 // 记住已注入过 content 的 tab，避免重复 insertCSS（SW 重启后重新注入即可，幂等）。
@@ -33,7 +35,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create(
     {
       id: MENU_IMAGE_ID,
-      title: '识别二维码',
+      title: t('scan'),
       contexts: ['image'],
       documentUrlPatterns: ['<all_urls>']
     },
@@ -56,7 +58,7 @@ function buildImageData(bitmap) {
 
 async function loadBitmap(source) {
   const res = await fetch(source, { credentials: 'include' });
-  if (!res.ok) throw new Error('图片加载失败 HTTP ' + res.status);
+  if (!res.ok) throw new Error(t('httpError') + res.status);
   const blob = await res.blob();
   const bitmap = await createImageBitmap(blob);
   return bitmap;
@@ -65,19 +67,19 @@ async function loadBitmap(source) {
 /** 用 jsQR 解码 ImageData（OffscreenCanvas.getImageData） */
 function decodeImageData(imageData) {
   if (!jsqrAvailable) {
-    return { kind: 'error', message: '解码库未加载：请将 jsQR.js 放入扩展根目录（python tools/fetch-jsqr.ps1）' };
+    return { kind: 'error', message: t('decoder') };
   }
   try {
     // eslint-disable-next-line no-undef
     const code = jsQR(imageData.data, imageData.width, imageData.height, {
-      inversionAttempts: 'dontInvert'
+      inversionAttempts: 'attemptBoth'
     });
     if (!code || !code.data) return { kind: 'none' };
     const text = code.data;
     const url = isHttpUrl(text) ? text : null;
     return url ? { kind: 'url', url, text } : { kind: 'text', text };
   } catch (e) {
-    return { kind: 'error', message: '二维码解码异常：' + (e && e.message) };
+    return { kind: 'error', message: t('decodeError') + (e && e.message) };
   }
 }
 
@@ -114,7 +116,7 @@ async function decodeByUrl(imageUrl, windowId, fallback) {
     if (fallback && fallback.rect && fallback.viewport && windowId != null) {
       return captureAndDecodeRegion(windowId, fallback.rect, fallback.viewport);
     }
-    return { kind: 'error', message: '图片加载失败：' + (err && err.message) };
+    return { kind: 'error', message: t('imageError') + (err && err.message) };
   }
 }
 
@@ -157,6 +159,11 @@ async function getImageRect(tabId, srcUrl) {
 // ---------- 结果分发 ----------
 
 async function dispatchResult(result, sender, origin) {
+  // Local uploads stay in the popup. Never inject their results into a web page.
+  if (origin === 'popup') {
+    if (result.kind === 'url') await chrome.tabs.create({ url: result.url, active: true });
+    return result;
+  }
   let tabId = sender.tab ? sender.tab.id : null;
 
   if (result.kind === 'url') {
@@ -172,8 +179,7 @@ async function dispatchResult(result, sender, origin) {
       const active = await getActiveTab();
       tabId = active ? active.id : null;
     }
-    // 非 popup 触发时由 content 负责复制（document.execCommand 兜底）；popup 触发时 popup 已复制
-    await sendToast(tabId, { kind: 'text', text: result.text, alreadyCopied: origin === 'popup' });
+    await sendToast(tabId, { kind: 'text', text: result.text });
   } else if (result.kind === 'none') {
     if (tabId == null) {
       const active = await getActiveTab();
@@ -196,7 +202,7 @@ async function handleMessage(msg, sender) {
   switch (msg && msg.action) {
     // content / popup 上传或粘贴的图片（URL 或 dataURL）
     case 'DECODE_IMAGE': {
-      if (!msg.imageUrl) return { ok: false, error: '缺少图片数据' };
+      if (!msg.imageUrl) return { ok: false, error: t('missingImage') };
       const origin = msg.source === 'popup' ? 'popup' : 'content';
       const windowId = sender.tab ? sender.tab.windowId : null;
       const result = await decodeByUrl(msg.imageUrl, windowId, msg.fallback || null);
@@ -207,7 +213,7 @@ async function handleMessage(msg, sender) {
     // content 蒙版拉框完成后提交区域坐标（viewport CSS 像素）
     case 'CAPTURE_REGION': {
       const tab = sender.tab;
-      if (!tab || !msg.rect || !msg.viewport) return { ok: false, error: '缺少区域数据' };
+      if (!tab || !msg.rect || !msg.viewport) return { ok: false, error: t('missingRegion') };
       const result = await captureAndDecodeRegion(tab.windowId, msg.rect, msg.viewport);
       await dispatchResult(result, sender, 'content');
       return { ok: true, result };
@@ -216,7 +222,7 @@ async function handleMessage(msg, sender) {
     // popup「区域截屏识别」按钮 / 快捷键 → 在活动页蒙版
     case 'START_SELECTION': {
       const tab = await getActiveTab();
-      if (!tab || tab.id == null) return { ok: false, error: '无活动标签页' };
+      if (!tab || tab.id == null) return { ok: false, error: t('noTab') };
       // 普通页面注入 content 蒙版；chrome:// 等受限页面会静默失败
       await ensureContentScript(tab.id);
       await chrome.tabs.sendMessage(tab.id, { action: 'SHOW_SELECTION' });
@@ -231,7 +237,7 @@ async function handleMessage(msg, sender) {
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   handleMessage(msg, sender)
     .then(sendResponse)
-    .catch((e) => sendResponse({ ok: false, error: (e && e.message) || '未知错误' }));
+    .catch((e) => sendResponse({ ok: false, error: (e && e.message) || t('unknown') }));
   return true; // 保持异步响应通道
 });
 
@@ -245,7 +251,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     const result = await decodeByUrl(info.srcUrl, tab.windowId, fallback);
     await dispatchResult(result, { tab }, 'content');
   } catch (e) {
-    await sendToast(tab.id, { kind: 'error', message: '识别失败：' + (e && e.message) });
+    await sendToast(tab.id, { kind: 'error', message: t('failedPrefix') + (e && e.message) });
   }
 });
 

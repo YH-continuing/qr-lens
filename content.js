@@ -9,6 +9,8 @@
  * 无历史记录、无本地存储。脚本幂等：重复注入不会重复注册监听。
  */
 (function () {
+  const t = key => chrome.i18n.getMessage(key);
+
   if (window.__QRLENS_INJECTED__) return;
   window.__QRLENS_INJECTED__ = true;
 
@@ -70,19 +72,19 @@
     let label = '';
     let body = '';
     if (p.kind === 'url') {
-      label = '已在新标签页打开链接';
+      label = t('opened');
       body = p.url || '';
     } else if (p.kind === 'text') {
-      label = p.alreadyCopied ? '文本已复制到剪贴板' : '识别结果 · 已复制到剪贴板';
+      label = p.copyFailed ? t('manual') : t('copied');
       body = p.text || '';
     } else if (p.kind === 'none') {
-      label = '未检测到有效二维码';
-      body = '请选择清晰的二维码区域后重试';
+      label = t('none');
+      body = t('retry');
     } else if (p.kind === 'error') {
-      label = '识别失败';
-      body = p.message || '未知错误';
+      label = t('failed');
+      body = p.message || t('unknown');
     } else {
-      label = '提示';
+      label = t('notice');
     }
 
     if (label) {
@@ -103,13 +105,6 @@
       bt.textContent = body;
       el.appendChild(bt);
     }
-    if (p.kind === 'text' && p.alreadyCopied !== true) {
-      const copyTip = document.createElement('span');
-      copyTip.className = 't-copy';
-      copyTip.textContent = '已自动复制到剪贴板';
-      el.appendChild(copyTip);
-    }
-
     const close = document.createElement('button');
     close.className = 't-close';
     close.textContent = '✕';
@@ -150,7 +145,7 @@
 
     const hint = document.createElement('div');
     hint.className = NS + '-hint';
-    hint.textContent = '按住左键拖拽框选二维码区域 · Esc 取消';
+    hint.textContent = t('hint');
     overlay.appendChild(hint);
 
     selBox = document.createElement('div');
@@ -203,7 +198,7 @@
     try {
       await chrome.runtime.sendMessage({ action: 'CAPTURE_REGION', rect, viewport });
     } catch (err) {
-      showToast({ kind: 'error', message: '无法截取屏幕区域' });
+      showToast({ kind: 'error', message: t('captureError') });
     }
   }
   function updateSel(x1, y1, x2, y2) {
@@ -273,8 +268,8 @@
       case 'SHOW_RESULT': {
         (async () => {
           const p = msg.payload || {};
-          if (p.kind === 'text' && !p.alreadyCopied) {
-            await copyText(p.text || '');
+          if (p.kind === 'text') {
+            p.copyFailed = !(await copyText(p.text || ''));
           }
           showToast(p);
         })();

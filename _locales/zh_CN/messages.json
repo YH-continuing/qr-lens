@@ -1,0 +1,125 @@
+{
+  "extensionName": {
+    "message": "QR Lens - 轻量二维码识别与跳转"
+  },
+  "extensionDescription": {
+    "message": "右键识别网页图片中的二维码，或按 Alt+Shift+Q 框选区域。也可粘贴、拖入或选择本地图片。二维码在本机解码，网址自动在新标签页打开，普通文本自动复制。"
+  },
+  "actionTitle": {
+    "message": "QR Lens - 识别二维码"
+  },
+  "command": {
+    "message": "区域截屏识别二维码"
+  },
+  "scan": {
+    "message": "识别二维码"
+  },
+  "httpError": {
+    "message": "图片加载失败 HTTP "
+  },
+  "decoder": {
+    "message": "解码库未加载：请将 jsQR.js 放入扩展根目录（python tools/fetch-jsqr.ps1）"
+  },
+  "decodeError": {
+    "message": "二维码解码异常："
+  },
+  "imageError": {
+    "message": "图片加载失败："
+  },
+  "missingImage": {
+    "message": "缺少图片数据"
+  },
+  "missingRegion": {
+    "message": "缺少区域数据"
+  },
+  "noTab": {
+    "message": "无活动标签页"
+  },
+  "unknown": {
+    "message": "未知错误"
+  },
+  "failedPrefix": {
+    "message": "识别失败："
+  },
+  "opened": {
+    "message": "已在新标签页打开链接"
+  },
+  "copied": {
+    "message": "识别结果 · 已复制到剪贴板"
+  },
+  "none": {
+    "message": "未检测到有效二维码"
+  },
+  "retry": {
+    "message": "请选择清晰的二维码区域后重试"
+  },
+  "failed": {
+    "message": "识别失败"
+  },
+  "notice": {
+    "message": "提示"
+  },
+  "hint": {
+    "message": "按住左键拖拽框选二维码区域 · Esc 取消"
+  },
+  "captureError": {
+    "message": "无法截取屏幕区域"
+  },
+  "chooseImage": {
+    "message": "请选择图片文件（PNG/JPG/WebP/GIF）"
+  },
+  "readError": {
+    "message": "读取图片失败"
+  },
+  "requestError": {
+    "message": "识别请求失败"
+  },
+  "serviceError": {
+    "message": "与后台通信失败："
+  },
+  "scanning": {
+    "message": "正在识别二维码…"
+  },
+  "clearer": {
+    "message": "请换一张更清晰的二维码或调整区域后重试"
+  },
+  "manual": {
+    "message": "识别结果 · 复制失败（请手动复制）"
+  },
+  "restricted": {
+    "message": "此页面无法框选，请粘贴截图。"
+  },
+  "subtitle": {
+    "message": "多场景二维码识别"
+  },
+  "dropHint": {
+    "message": "拖拽图片到此处，或 Ctrl+V 粘贴"
+  },
+  "drop": {
+    "message": "拖入本地图片 / 粘贴 (Ctrl+V)"
+  },
+  "browse": {
+    "message": "或点击选择图片文件"
+  },
+  "area": {
+    "message": "区域截屏识别"
+  },
+  "pick": {
+    "message": "选择图片"
+  },
+  "found": {
+    "message": "已识别"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "open": {
+    "message": "打开链接"
+  },
+  "foot": {
+    "message": "本机解码 · 不保存扫码历史"
+  }
+}

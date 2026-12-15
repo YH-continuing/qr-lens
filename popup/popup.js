@@ -4,6 +4,11 @@
  * 本弹窗负责采集图片、展示结果、复制文本。无任何本地存储。
  */
 (function () {
+  const t = key => chrome.i18n.getMessage(key);
+
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-title]').forEach(el => el.title = t(el.dataset.title));
   const $ = (s) => document.querySelector(s);
 
   const dropZone = $('#dropZone');
@@ -30,12 +35,12 @@
   function readAndDecode(file) {
     if (!file) return;
     if (!isImage(file)) {
-      showError('请选择图片文件（PNG/JPG/WebP/GIF）');
+      showError(t('chooseImage'));
       return;
     }
     const reader = new FileReader();
     reader.onload = () => sendDecode(reader.result); // dataURL
-    reader.onerror = () => showError('读取图片失败');
+    reader.onerror = () => showError(t('readError'));
     reader.readAsDataURL(file);
   }
 
@@ -57,12 +62,12 @@
     try {
       const resp = await chrome.runtime.sendMessage({ action: 'DECODE_IMAGE', imageUrl: dataUrl, source: 'popup' });
       if (!resp || !resp.ok) {
-        showError((resp && resp.error) || '识别请求失败');
+        showError((resp && resp.error) || t('requestError'));
         return;
       }
       showResult(resp.result);
     } catch (e) {
-      showError('与后台通信失败：' + (e && e.message));
+      showError(t('serviceError') + (e && e.message));
     } finally {
       setBusy(false);
     }
@@ -74,7 +79,7 @@
     if (busy) {
       resultStatus.textContent = '';
       resultStatus.className = 'badge';
-      resultBody.innerHTML = '<span class="spin"></span> 正在识别二维码…';
+      resultBody.innerHTML = '<span class="spin"></span> ' + t('scanning');
       resultBody.classList.add('busy');
       btnCopy.hidden = true;
       btnOpen.hidden = true;
@@ -91,14 +96,14 @@
     resultBody.querySelectorAll('a').forEach(() => {});
 
     if (res.kind === 'url') {
-      resultStatus.textContent = '已在新标签页打开链接';
+      resultStatus.textContent = t('opened');
       resultStatus.className = 'badge ok';
       const a = document.createElement('a');
       a.href = res.url; a.target = '_blank'; a.rel = 'noreferrer noopener';
       a.textContent = res.url;
       resultBody.appendChild(a);
     } else if (res.kind === 'text') {
-      resultStatus.textContent = '识别结果 · 已复制到剪贴板';
+      resultStatus.textContent = t('found');
       resultStatus.className = 'badge ok';
       const span = document.createElement('span');
       span.textContent = res.text;
@@ -106,13 +111,13 @@
       copyText(res.text || '');
       btnCopy.hidden = false;
     } else if (res.kind === 'none') {
-      resultStatus.textContent = '未检测到有效二维码';
+      resultStatus.textContent = t('none');
       resultStatus.className = 'badge warn';
-      resultBody.textContent = '请换一张更清晰的二维码或调整区域后重试';
+      resultBody.textContent = t('clearer');
     } else if (res.kind === 'error') {
-      showError(res.message || '识别失败');
+      showError(res.message || t('failed'));
     } else {
-      resultStatus.textContent = '提示';
+      resultStatus.textContent = t('notice');
       resultStatus.className = 'badge';
       resultBody.textContent = '';
     }
@@ -121,9 +126,9 @@
   function showError(msg) {
     lastResult = null;
     result.hidden = false;
-    resultStatus.textContent = '识别失败';
+    resultStatus.textContent = t('failed');
     resultStatus.className = 'badge err';
-    resultBody.textContent = msg || '识别失败';
+    resultBody.textContent = msg || t('failed');
     btnCopy.hidden = true;
     btnOpen.hidden = true;
   }
@@ -131,10 +136,10 @@
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
-      resultStatus.textContent = '识别结果 · 已复制到剪贴板';
+      resultStatus.textContent = t('copied');
       resultStatus.className = 'badge ok';
     } catch (e) {
-      resultStatus.textContent = '识别结果 · 复制失败（请手动复制）';
+      resultStatus.textContent = t('manual');
       resultStatus.className = 'badge warn';
     }
   }
@@ -184,11 +189,16 @@
   // 区域截屏识别：关闭弹窗，让 Background 在活动页挂蒙版
   btnScreen.addEventListener('click', async () => {
     try {
-      await chrome.runtime.sendMessage({ action: 'START_SELECTION' });
-    } catch (e) { /* ignore */ }
-    window.close();
+      const response = await chrome.runtime.sendMessage({ action: 'START_SELECTION' });
+      if (response?.ok) return window.close();
+    } catch (e) { /* Browser-protected page */ }
+    showError(t('restricted'));
   });
 
-  // 打开弹窗即聚焦，便于立即粘贴
-  window.addEventListener('DOMContentLoaded', () => dropZone.focus());
+  dropZone.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
 })();

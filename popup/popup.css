@@ -1,5 +1,5 @@
 :root {
-  --accent: #3b82f6;
+  --accent: #2563eb;
   --accent-2: #2563eb;
   --bg: #f8fafc;
   --panel: #ffffff;
@@ -53,6 +53,7 @@ body {
   border: 0;
   border-radius: 8px;
   padding: 9px 10px;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -60,7 +61,7 @@ body {
 }
 .btn:active { opacity: .8; }
 .btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-2); }
+.btn-primary:hover { background: #1d4ed8; }
 .btn-ghost { background: #eef2f7; color: var(--text); }
 .btn-ghost:hover { background: #e2e8f0; }
 
