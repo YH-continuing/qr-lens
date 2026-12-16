@@ -1,6 +1,10 @@
 # QR Lens
 
-[简体中文](README.md) · **English**　｜　[Download the latest ZIP](https://github.com/YH-continuing/qr-lens/releases/latest) · [Privacy](PRIVACY.md#qr-lens-privacy-policy) · [Report an issue](https://github.com/YH-continuing/qr-lens/issues)
+[简体中文](README.md) · **English**　｜　[Privacy](PRIVACY.md#qr-lens-privacy-policy) · [Report an issue](https://github.com/YH-continuing/qr-lens/issues)
+
+<a href="https://microsoftedge.microsoft.com/addons/detail/gmkhaiblocjonfoecadbbppnemgndnpp"><img src="docs/edge-en.png" alt="Get QR Lens from Microsoft Edge" height="52"></a>
+
+Automatic updates in Edge · [Manual ZIP installation](#install-and-update)
 
 ![QR Lens popup with area selection, drag and drop, and paste options](docs/en-US-banner.png)
 
@@ -20,6 +24,14 @@ See a QR code on your computer? Press **Alt + Shift + Q**, drag around the code 
 ![Drag around the whole code and leave a little space on each side](docs/en-US-02.png)
 
 ## Install and update
+
+### Microsoft Edge (recommended)
+
+Open [QR Lens on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gmkhaiblocjonfoecadbbppnemgndnpp) in Edge, select **Get**, then confirm **Add extension**. Pin QR Lens from the Extensions menu for quick access to the popup.
+
+If you already use an unpacked copy, disable it at `edge://extensions` to avoid duplicate context menus and shortcut conflicts.
+
+### Manual installation for Chrome or Edge (ZIP)
 
 1. Open the [latest release](https://github.com/YH-continuing/qr-lens/releases/latest). Under **Assets**, download the ZIP starting with qr-lens-v and extract it to a permanent folder.
 2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge. Turn on **Developer mode**.

@@ -1,6 +1,10 @@
 # QR Lens
 
-**简体中文** · [English](README.en.md)　｜　[下载最新版 ZIP](https://github.com/YH-continuing/qr-lens/releases/latest) · [隐私政策](PRIVACY.md) · [反馈问题](https://github.com/YH-continuing/qr-lens/issues)
+**简体中文** · [English](README.en.md)　｜　[隐私政策](PRIVACY.md) · [反馈问题](https://github.com/YH-continuing/qr-lens/issues)
+
+<a href="https://microsoftedge.microsoft.com/addons/detail/gmkhaiblocjonfoecadbbppnemgndnpp"><img src="docs/edge-zh-CN.png" alt="从 Microsoft Edge 获取 QR Lens" height="52"></a>
+
+Edge 商店版自动更新，无需开发者模式 · [手动安装 ZIP](#安装与更新)
 
 ![QR Lens 中文弹窗，支持框选、拖放和粘贴图片](docs/zh-CN-banner.png)
 
@@ -20,6 +24,14 @@
 ![框选示例，完整框住二维码并留出四周空白](docs/zh-CN-02.png)
 
 ## 安装与更新
+
+### Microsoft Edge（推荐）
+
+用 Edge 打开 [QR Lens 商店页](https://microsoftedge.microsoft.com/addons/detail/gmkhaiblocjonfoecadbbppnemgndnpp)，点击「获取」并确认添加扩展。安装后，打开工具栏的扩展菜单，将 QR Lens 固定到工具栏，方便随时粘贴图片。
+
+如果已安装开发版，建议先在 `edge://extensions` 中停用旧副本，避免右键菜单重复或快捷键冲突。
+
+### Chrome 或 Edge 手动安装（ZIP）
 
 1. 从 [Releases](https://github.com/YH-continuing/qr-lens/releases/latest) 的 **Assets** 下载以 qr-lens-v 开头的 ZIP，解压到固定文件夹。
 2. 打开 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions`，开启「开发者模式」。
